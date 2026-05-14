@@ -25,7 +25,7 @@
   "scripts": {
     "build": "tsc",
     "prepack": "npm run build",
-    "test": "npm run build && node --test dist/**/*.test.js",
+    "test": "npm run build && node --test dist/*.test.js",
     "scan": "node dist/cli.js scan"
   },
   "keywords": [
