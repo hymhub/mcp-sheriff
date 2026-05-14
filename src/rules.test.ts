@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 
-import { scan } from './scanner.js'
+import { scan, VERSION } from './scanner.js'
 
 const ids = (fixture: string) => {
   return scan({ paths: [`test/fixtures/${fixture}`], includeDefaults: false }).findings.map(finding => finding.id)
@@ -24,4 +25,10 @@ test('does not flag placeholder secrets or pinned package versions', () => {
 
   assert.deepEqual(report.findings, [])
   assert.equal(report.serversScanned, 1)
+})
+
+test('keeps runtime version in sync with package metadata', () => {
+  const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }
+
+  assert.equal(VERSION, packageJson.version)
 })

@@ -1,6 +1,6 @@
 {
   "name": "mcp-sheriff",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Local-first security preflight for MCP client configs and AI agent tool setups.",
   "type": "module",
   "exports": {
@@ -12,7 +12,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "mcp-sheriff": "./dist/cli.js"
+    "mcp-sheriff": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -24,7 +24,7 @@
   ],
   "scripts": {
     "build": "tsc",
-    "prepack": "npm run build",
+    "prepack": "npm run build && chmod 755 dist/cli.js",
     "test": "npm run build && node --test dist/*.test.js",
     "scan": "node dist/cli.js scan"
   },

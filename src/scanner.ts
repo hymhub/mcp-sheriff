@@ -3,7 +3,7 @@ import { scanServer } from './rules.js'
 import { emptySummary } from './severity.js'
 import type { Finding, ScanOptions, ScanReport } from './types.js'
 
-export const VERSION = '0.1.0'
+export const VERSION = '0.1.2'
 
 export const scan = (options: ScanOptions = {}): ScanReport => {
   const paths = resolveInputPaths(options.paths ?? [], options.includeDefaults ?? true)
