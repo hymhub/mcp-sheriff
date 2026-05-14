@@ -8,12 +8,14 @@ MCP Sheriff scans Claude Desktop, Cursor, VS Code, Codex-style project configs, 
 npx mcp-sheriff scan
 ```
 
+![MCP Sheriff terminal demo](assets/terminal-demo.svg)
+
 ```text
 MCP Sheriff security preflight
 
 Files scanned: 1
 MCP servers:    3
-Findings:       7 (2 critical, 4 high, 1 medium, 0 low, 0 info)
+Findings:       8 (2 critical, 4 high, 2 medium, 0 low, 0 info)
 ```
 
 ## Why

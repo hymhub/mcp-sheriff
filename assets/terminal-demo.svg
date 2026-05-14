@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" role="img" aria-labelledby="title desc">
+  <title id="title">MCP Sheriff terminal demo</title>
+  <desc id="desc">Terminal output showing MCP Sheriff scanning a risky MCP config and reporting critical and high severity findings.</desc>
+  <rect width="1040" height="600" rx="18" fill="#0b1020"/>
+  <rect x="28" y="28" width="984" height="544" rx="14" fill="#111827" stroke="#2b3548"/>
+  <circle cx="58" cy="58" r="7" fill="#ff5f57"/>
+  <circle cx="82" cy="58" r="7" fill="#ffbd2e"/>
+  <circle cx="106" cy="58" r="7" fill="#28c840"/>
+  <text x="132" y="64" fill="#93a4b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">mcp-sheriff scan</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">
+    <text x="56" y="112" fill="#dbeafe">$ npx mcp-sheriff scan .cursor/mcp.json</text>
+    <text x="56" y="160" fill="#f8fafc">MCP Sheriff security preflight</text>
+    <text x="56" y="204" fill="#94a3b8">Files scanned:</text>
+    <text x="232" y="204" fill="#f8fafc">1</text>
+    <text x="56" y="236" fill="#94a3b8">MCP servers:</text>
+    <text x="232" y="236" fill="#f8fafc">3</text>
+    <text x="56" y="268" fill="#94a3b8">Findings:</text>
+    <text x="232" y="268" fill="#f8fafc">8</text>
+    <text x="268" y="268" fill="#f87171">(2 critical, 4 high, 2 medium)</text>
+    <rect x="56" y="306" width="928" height="1" fill="#334155"/>
+    <text x="56" y="350" fill="#f87171">[CRITICAL]</text>
+    <text x="184" y="350" fill="#f8fafc">mcp.inline-secret</text>
+    <text x="424" y="350" fill="#94a3b8">Secret value is stored directly in MCP config</text>
+    <text x="76" y="382" fill="#94a3b8">Fix:</text>
+    <text x="132" y="382" fill="#d1d5db">Move tokens into env vars, keychain, or a local secret manager.</text>
+    <text x="56" y="430" fill="#fb923c">[HIGH]</text>
+    <text x="184" y="430" fill="#f8fafc">mcp.latest-package</text>
+    <text x="424" y="430" fill="#94a3b8">@latest is mutable and may run unreviewed code tomorrow</text>
+    <text x="76" y="462" fill="#94a3b8">Fix:</text>
+    <text x="132" y="462" fill="#d1d5db">Pin the MCP server package to an exact reviewed version.</text>
+    <text x="56" y="510" fill="#fb923c">[HIGH]</text>
+    <text x="184" y="510" fill="#f8fafc">mcp.broad-filesystem-scope</text>
+    <text x="528" y="510" fill="#94a3b8">Server receives root or home-directory access</text>
+    <text x="76" y="542" fill="#94a3b8">Fix:</text>
+    <text x="132" y="542" fill="#d1d5db">Scope filesystem tools to a project folder, read-only where possible.</text>
+  </g>
+</svg>
