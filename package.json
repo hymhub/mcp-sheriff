@@ -1,0 +1,59 @@
+{
+  "name": "mcp-sheriff",
+  "version": "0.1.0",
+  "description": "Local-first security preflight for MCP client configs and AI agent tool setups.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcp-sheriff": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.d.ts",
+    "!dist/**/*.test.js",
+    "!dist/**/*.test.js.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test dist/**/*.test.js",
+    "scan": "node dist/cli.js scan"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "security",
+    "scanner",
+    "prompt-injection",
+    "claude",
+    "cursor",
+    "codex"
+  ],
+  "author": "hyminghan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hymhub/mcp-sheriff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hymhub/mcp-sheriff/issues"
+  },
+  "homepage": "https://github.com/hymhub/mcp-sheriff#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "typescript": "^5.4.5"
+  }
+}
